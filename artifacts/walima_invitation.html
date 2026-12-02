@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walima Invitation - Muhammad Meer Hamza & Mrs. Hamza</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #0a1628;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .invitation-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    max-height: 900px;
+    background: linear-gradient(180deg, #e8f4fc 0%, #d4e8f7 50%, #c5dff0 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    border: 8px solid #f8f4f0;
+  }
+  /* Curtains */
+  .curtain {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, #1a2a4a 0%, #2c3e6b 50%, #1a2a4a 100%);
+    z-index: 100;
+    transition: transform 2.5s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+  }
+  .curtain::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 20px,
+      rgba(0,0,0,0.15) 20px,
+      rgba(0,0,0,0.15) 21px
+    );
+  }
+  .curtain-left {
+    left: 0;
+    border-right: 3px solid #d4af37;
+  }
+  .curtain-right {
+    right: 0;
+    border-left: 3px solid #d4af37;
+  }
+  .curtain.open-left { transform: translateX(-100%); }
+  .curtain.open-right { transform: translateX(100%); }
+
+  .curtain-rod {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: linear-gradient(180deg, #d4af37, #aa8c2c);
+    z-index: 101;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+
+  /* Content */
+  .content {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    padding: 40px 30px;
+    text-align: center;
+    color: #1a365d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .content > * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+  }
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+    animation-delay: 2.8s;
+  }
+  .translation {
+    font-size: 16px;
+    font-style: italic;
+    margin-bottom: 25px;
+    color: #2c5282;
+    animation-delay: 3.2s;
+  }
+  .save-the-date {
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    color: #2b6cb0;
+    margin: 10px 0;
+    animation-delay: 3.6s;
+  }
+  .request {
+    font-size: 18px;
+    margin-bottom: 8px;
+    animation-delay: 4s;
+  }
+  .walima-of {
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 10px 0;
+    animation-delay: 4.4s;
+  }
+  .names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #1a365d;
+    line-height: 1.1;
+    margin: 5px 0;
+  }
+  .name1 { animation-delay: 4.8s; }
+  .ampersand {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    margin: 5px 0;
+    animation-delay: 5.2s;
+  }
+  .name2 { animation-delay: 5.6s; }
+  .date-section {
+    margin: 25px 0;
+    animation-delay: 6s;
+  }
+  .month {
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+  .date-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 10px 0;
+  }
+  .day, .time {
+    font-size: 18px;
+    border-top: 2px solid #2b6cb0;
+    border-bottom: 2px solid #2b6cb0;
+    padding: 6px 12px;
+  }
+  .date-num {
+    font-size: 56px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    color: #1a365d;
+  }
+  .year {
+    font-size: 22px;
+  }
+  .address {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+    animation-delay: 6.5s;
+  }
+  .floral-corner {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+    z-index: 5;
+  }
+  .floral-corner.tl { top: -10px; left: -10px; animation-delay: 2.5s; }
+  .floral-corner.tr { top: -10px; right: -10px; animation-delay: 2.6s; }
+  .floral-corner.bl { bottom: -10px; left: -10px; animation-delay: 2.7s; }
+  .floral-corner.br { bottom: -10px; right: -10px; animation-delay: 2.8s; }
+
+  /* Falling flowers */
+  .petal {
+    position: absolute;
+    top: -50px;
+    background: radial-gradient(circle, #a0c4e8 0%, #6ba3d6 70%);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 20;
+    animation: fall linear infinite;
+  }
+  .petal.pink {
+    background: radial-gradient(circle, #f8c8d8 0%, #e8a0b8 70%);
+  }
+  .petal.blue {
+    background: radial-gradient(circle, #b8d4f0 0%, #7eb3e0 70%);
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg) scale(0.6); opacity: 0; }
+  }
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .open-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    background: linear-gradient(135deg, #d4af37, #aa8c2c);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+  .open-btn:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 6px 30px rgba(212,175,55,0.6);
+  }
+  .open-btn.hidden { display: none; }
+
+  /* Decorative border */
+  .invitation-container::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(43, 108, 176, 0.3);
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 15;
+  }
+</style>
+</head>
+<body>
+
+<div class="invitation-container" id="container">
+  <div class="curtain-rod"></div>
+  <div class="curtain curtain-left" id="curtainLeft"></div>
+  <div class="curtain curtain-right" id="curtainRight"></div>
+
+  <!-- Floral corners using CSS shapes -->
+  <div class="floral-corner tl" style="background: radial-gradient(circle at 30% 30%, #7eb3e0, #a0c4e8 40%, transparent 70%); border-radius: 60% 40% 50% 50%;"></div>
+  <div class="floral-corner tr" style="background: radial-gradient(circle at 70% 30%, #f0b8c8, #e8a0b8 40%, transparent 70%); border-radius: 40% 60% 50% 50%;"></div>
+  <div class="floral-corner bl" style="background: radial-gradient(circle at 30% 70%, #6ba3d6, #b8d4f0 40%, transparent 70%); border-radius: 50% 50% 60% 40%;"></div>
+  <div class="floral-corner br" style="background: radial-gradient(circle at 70% 70%, #d4a0b8, #f8c8d8 40%, transparent 70%); border-radius: 50% 50% 40% 60%;"></div>
+
+  <div class="content">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="translation">In the Name of Allah, the Most Beneficent,<br>the Most Merciful.</div>
+    
+    <div class="save-the-date">Save The Date</div>
+    <div class="request">we request the honour of your presence at the</div>
+    <div class="walima-of">Walima Of :</div>
+    
+    <div class="names name1">Muhammad Meer</div>
+    <div class="names name1" style="font-size: 42px; margin-top: -5px;">Hamza</div>
+    <div class="ampersand">&</div>
+    <div class="names name2">Mrs. Hamza</div>
+    
+    <div class="date-section">
+      <div class="month">January</div>
+      <div class="date-row">
+        <span class="day">Sunday</span>
+        <span class="date-num">17</span>
+        <span class="time">At 12:30 Pm</span>
+      </div>
+      <div class="year">2027</div>
+    </div>
+    
+    <div class="address">
+      295-B Block, Multan Road, Sabzazar<br>
+      Shadiwal, Lahore
+    </div>
+  </div>
+
+  <button class="open-btn" id="openBtn">Open Invitation</button>
+</div>
+
+<script>
+const openBtn = document.getElementById('openBtn');
+const curtainLeft = document.getElementById('curtainLeft');
+const curtainRight = document.getElementById('curtainRight');
+const container = document.getElementById('container');
+
+function createPetals() {
+  const colors = ['', 'pink', 'blue'];
+  setInterval(() => {
+    const petal = document.createElement('div');
+    petal.className = 'petal ' + colors[Math.floor(Math.random() * colors.length)];
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.width = (8 + Math.random() * 12) + 'px';
+    petal.style.height = (12 + Math.random() * 16) + 'px';
+    petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+    petal.style.animationDelay = Math.random() * 2 + 's';
+    container.appendChild(petal);
+    
+    setTimeout(() => petal.remove(), 14000);
+  }, 300);
+}
+
+openBtn.addEventListener('click', () => {
+  openBtn.classList.add('hidden');
+  curtainLeft.classList.add('open-left');
+  curtainRight.classList.add('open-right');
+  
+  setTimeout(() => {
+    createPetals();
+  }, 1500);
+});
+
+// Auto open after 1 second for demo, or wait for click
+setTimeout(() => {
+  if (!openBtn.classList.contains('hidden')) {
+    openBtn.click();
+  }
+}, 1200);
+</script>
+</body>
+</html>
