@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Walima of Hamza",
+      "hasCanvas": true,
+      "bodyTextLen": 78,
+      "bodyTextHash": "2d4ff6d20cb092b0aea03ddcdeb8a9916cdf8b611f93a7eacd584adb11e26587",
+      "bodyTextPrefix": "WALIMA Hamza & Mrs. Hamza Sunday, 17 January 2027 · Lahore Open ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Walima of Hamza",
+      "hasCanvas": true,
+      "bodyTextLen": 78,
+      "bodyTextHash": "2d4ff6d20cb092b0aea03ddcdeb8a9916cdf8b611f93a7eacd584adb11e26587",
+      "bodyTextPrefix": "WALIMA Hamza & Mrs. Hamza Sunday, 17 January 2027 · Lahore Open ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
